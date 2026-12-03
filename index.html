@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LKPD Ekonomi XI: Jenis Tenaga Kerja</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-header {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-bottom: 2px solid #1e293b !important;
+        padding: 0 0 12px 0 !important;
+      }
+      .print-header * {
+        color: #0f172a !important;
+      }
+      input[type="text"], input[type="date"], select {
+        border: none !important;
+        border-bottom: 1px dotted #64748b !important;
+        background: transparent !important;
+        padding-left: 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+      }
+
+      /* Mode Cetak Khusus Sertifikat */
+      body.printing-certificate > *:not(#print-certificate-sheet) {
+        display: none !important;
+      }
+      body.printing-certificate #print-certificate-sheet {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- Sheet Khusus Cetak Sertifikat (Hanya muncul saat cetak sertifikat) -->
+  <div id="print-certificate-sheet" class="hidden">
+    <img id="print-certificate-img" src="" alt="Sertifikat LKPD" class="w-full max-w-full h-auto" />
+  </div>
+
+  <!-- Toast / Notification Banner -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Modal Dialog (Konfirmasi Mode Guru / Reset) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-100 transform transition-all">
+      <div class="flex items-center gap-3 mb-3">
+        <div id="modal-icon-box" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <!-- Icon injected via JS -->
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+      </div>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Batal
+        </button>
+        <button id="modal-confirm-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Menu Sertifikat (Pratinjau & Unduh) -->
+  <div id="certificate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full border border-slate-200 overflow-hidden my-auto transform transition-all">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Sertifikat Penyelesaian LKPD</h3>
+            <p class="text-xs text-indigo-200">Pratinjau sertifikat digital resmi siap diunduh atau dicetak.</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeCertificateModal()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+          aria-label="Tutup Modal Sertifikat"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Canvas Preview Area -->
+      <div class="p-4 sm:p-6 bg-slate-100/90 flex flex-col items-center justify-center">
+        <div class="w-full max-w-3xl rounded-2xl overflow-hidden shadow-xl border border-slate-300/80 bg-white">
+          <canvas id="certificate-canvas" class="w-full h-auto block"></canvas>
+        </div>
+      </div>
+
+      <!-- Modal Footer / Download Controls -->
+      <div class="px-5 sm:px-7 py-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <p class="text-xs text-slate-500 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Resolusi tinggi (1600 × 1131 px) • Format PNG & PDF siap cetak.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="closeCertificateModal()"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 border border-slate-200 transition"
+          >
+            Tutup
+          </button>
+
+          <button
+            type="button"
+            onclick="printCertificate()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Cetak / PDF
+          </button>
+
+          <button
+            type="button"
+            onclick="downloadCertificatePNG()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 shadow-md shadow-amber-200 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Unduh Sertifikat (PNG)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- 1. HEADER & IDENTITAS PESERTA DIDIK -->
+    <header class="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-indigo-200/60 mb-6 print-header">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold tracking-wider uppercase mb-3">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            MATA PELAJARAN EKONOMI • KELAS XI • KETENAGAKERJAAN
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            LEMBAR KERJA PESERTA DIDIK (LKPD): JENIS TENAGA KERJA
+          </h1>
+          <p class="mt-2 text-indigo-100 text-sm sm:text-base flex items-center gap-2 font-medium">
+            <svg class="w-5 h-5 text-cyan-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Studi Kasus: <span class="underline decoration-cyan-300/80 underline-offset-4 font-semibold">"Kisah Kehidupan di Perumahan Kompleks Cempaka"</span>
+          </p>
+        </div>
+
+        <!-- Decorative / Status Badge -->
+        <div class="hidden lg:flex flex-col items-end shrink-0 no-print">
+          <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3 text-right">
+            <span class="text-xs uppercase tracking-wider text-indigo-100 block">Kurikulum Merdeka</span>
+            <span class="text-lg font-extrabold text-white">Fase F • Ekonomi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Cepat Header -->
+      <nav aria-label="Menu Utama LKPD" class="mt-5 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-2.5 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="#identitas-section"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition"
+          >
+            <svg class="w-4 h-4 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            Identitas
+          </a>
+          <a
+            href="#tugas-section"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition"
+          >
+            <svg class="w-4 h-4 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Lembar Kerja (10 Soal)
+          </a>
+        </div>
+
+        <!-- Menu Sertifikat -->
+        <button
+          type="button"
+          onclick="openCertificateMenu()"
+          id="header-cert-btn"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md shadow-indigo-950/20 transition transform active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+          <span>Menu Sertifikat</span>
+          <span id="cert-menu-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-900/15 text-slate-900">
+            Unduh
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Form Identitas Peserta Didik -->
+    <section id="identitas-section" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 mb-6 print-card">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Identitas Peserta Didik</h2>
+        </div>
+
+        <button
+          type="button"
+          onclick="confirmTeacherMode()"
+          class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          Mode Guru
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- 1. Kelas (Pertama) -->
+        <div>
+          <label for="student-class" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Kelas <span class="text-rose-500">*</span>
+          </label>
+          <select
+            id="student-class"
+            onchange="handleClassChange(this.value)"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+          >
+            <option value="">-- Pilih Kelas --</option>
+            <option value="XI-1">XI-1</option>
+            <option value="XI-2">XI-2</option>
+          </select>
+          <div class="flex items-center gap-1.5 mt-2 no-print">
+            <span class="text-[11px] text-slate-400">Pilih cepat:</span>
+            <button type="button" data-class="XI-1" onclick="setClass('XI-1')" class="class-pill px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">XI-1</button>
+            <button type="button" data-class="XI-2" onclick="setClass('XI-2')" class="class-pill px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">XI-2</button>
+          </div>
+        </div>
+
+        <!-- 2. Nama Peserta Didik (Kedua, menyesuaikan kelas) -->
+        <div>
+          <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Nama Peserta Didik <span class="text-rose-500">*</span>
+          </label>
+          <select
+            id="student-name"
+            disabled
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-500 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+          >
+            <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+          </select>
+          <p id="student-name-hint" class="text-[11px] text-slate-400 mt-1.5 no-print">
+            Pilih kelas (XI-1 atau XI-2) untuk menampilkan daftar nama siswa.
+          </p>
+        </div>
+
+        <!-- 3. Tanggal (Terisi Otomatis) -->
+        <div>
+          <label for="student-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Tanggal Pengerjaan <span class="text-[10px] font-semibold normal-case text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md ml-1 no-print">Otomatis</span>
+          </label>
+          <input
+            type="date"
+            id="student-date"
+            readonly
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 cursor-default focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+          />
+          <p id="student-date-hint" class="text-[11px] text-slate-400 mt-1.5 no-print">
+            Terisi otomatis sesuai tanggal hari ini.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PANEL PETUNJUK, KETERANGAN & MINI MATERI (COLLAPSIBLE & TABBED) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 mb-6 overflow-hidden print-card">
+      <!-- Accordion Header -->
+      <div class="px-5 sm:px-6 py-4 bg-slate-50/80 border-b border-slate-200/80 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Panduan, Keterangan & Ringkasan Materi</h2>
+            <p class="text-xs text-slate-500 no-print">Klik tab di bawah untuk membaca petunjuk tugas, catatan penting, dan konsep dasar.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="toggle-guide-btn"
+          onclick="toggleGuidePanel()"
+          class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition shadow-sm"
+        >
+          <span id="toggle-guide-text">Sembunyikan</span>
+          <svg id="toggle-guide-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Content -->
+      <div id="guide-panel-body" class="p-5 sm:p-6">
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-5 no-print" role="tablist">
+          <button
+            type="button"
+            onclick="switchGuideTab('petunjuk')"
+            id="tab-btn-petunjuk"
+            class="guide-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            1. Petunjuk Pengerjaan
+          </button>
+
+          <button
+            type="button"
+            onclick="switchGuideTab('keterangan')"
+            id="tab-btn-keterangan"
+            class="guide-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            2. Catatan Penting (Keterangan)
+          </button>
+
+          <button
+            type="button"
+            onclick="switchGuideTab('materi')"
+            id="tab-btn-materi"
+            class="guide-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            3. Ringkasan Konsep
+          </button>
+        </div>
+
+        <!-- Tab 1: Petunjuk Pengerjaan -->
+        <div id="tab-content-petunjuk" class="guide-tab-content">
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 sm:p-5">
+            <h3 class="text-sm font-bold text-indigo-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              Petunjuk Pengerjaan Tugas
+            </h3>
+            <ol class="list-decimal list-outside ml-5 space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li>Kerjakanlah tugas di bawah ini secara mandiri.</li>
+              <li>
+                Amati lingkungan sekitar kalian (berdasarkan cerita pendek <strong>"Kisah Kehidupan di Perumahan Kompleks Cempaka"</strong>). Cari tahu pekerjaan apa yang dilakukan oleh anggota keluarga atau orang di sekitar kalian. Isilah kolom di bawah ini sesuai dengan hasil pengamatan kalian.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Tab 2: Catatan Penting (Keterangan) -->
+        <div id="tab-content-keterangan" class="guide-tab-content hidden">
+          <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-amber-900 uppercase tracking-wider mb-1.5">Keterangan Penting LKPD</h3>
+              <p class="text-sm sm:text-base text-amber-950 leading-relaxed">
+                "Ibu Tuti (ibu rumah tangga, lulusan S1) dan Pak Ruli (pensiunan ASN) termasuk <strong>Bukan Angkatan Kerja</strong> karena saat ini tidak bekerja dan tidak sedang mencari pekerjaan. Sarah (7 tahun) dan Dani (4 tahun) juga termasuk <strong>Bukan Angkatan Kerja</strong> karena belum memasuki usia kerja."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Ringkasan Konsep -->
+        <div id="tab-content-materi" class="guide-tab-content hidden space-y-5">
+          <!-- Bagan 1: Angkatan Kerja vs Bukan Angkatan Kerja -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">A. Klasifikasi Penduduk Usia Kerja (15–64 Tahun)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <div class="flex items-center gap-2 font-bold text-emerald-800 text-sm mb-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  Angkatan Kerja
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Penduduk usia kerja yang <strong>sedang bekerja</strong> (menghasilkan barang/jasa untuk memperoleh penghasilan) maupun yang <strong>sedang mencari pekerjaan</strong> (menganggur).
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                <div class="flex items-center gap-2 font-bold text-rose-800 text-sm mb-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  Bukan Angkatan Kerja
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Penduduk usia kerja yang tidak bekerja dan tidak mencari pekerjaan karena kegiatan lain, seperti <strong>bersekolah/kuliah penuh waktu, mengurus rumah tangga, atau pensiunan</strong> (serta anak-anak di bawah usia kerja).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagan 2: Jenis Tenaga Kerja Berdasarkan Kualitas/Kemampuan -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">B. Jenis Tenaga Kerja Berdasarkan Kualitasnya</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-bold mb-2">1. Terdidik</span>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Tenaga kerja yang memperoleh keahlian pada suatu bidang melalui <strong>pendidikan formal</strong> (sekolah tinggi/universitas). Contoh: Dokter, Arsitek, Guru, Manajer, ASN.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-violet-100 text-violet-800 text-xs font-bold mb-2">2. Terlatih</span>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Tenaga kerja yang memiliki keterampilan khusus yang diperoleh melalui <strong>kursus, pelatihan, atau pengalaman praktik</strong> berulang. Contoh: Sopir, Tukang Ojek, Koki/Pembuat Kue, Montir.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-300">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-xs font-bold mb-2">3. Tidak Terdidik & Terlatih</span>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Tenaga kerja yang hanya mengandalkan <strong>tenaga fisik/jasmani</strong> tanpa memerlukan pendidikan formal maupun pelatihan khusus. Contoh: Asisten Rumah Tangga (ART), Buruh Angkut, Tukang Sapu.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HASIL SKOR BANNER (Muncul setelah tombol Periksa Jawaban ditekan) -->
+    <section id="result-summary-card" class="hidden mb-6 bg-white rounded-3xl shadow-md border-2 border-indigo-200 p-6 sm:p-7 transition-all print-card">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="score-badge-circle" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center shrink-0 shadow-lg shadow-indigo-200">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-90">Nilai</span>
+            <span id="score-number" class="text-3xl sm:text-4xl font-extrabold leading-none mt-0.5">0</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="score-predicate" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+                Sangat Baik
+              </span>
+              <span id="score-detail-count" class="text-xs font-semibold text-slate-500">
+                (0 dari 10 soal tepat)
+              </span>
+            </div>
+            <h3 id="result-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Hasil Evaluasi LKPD Jenis Tenaga Kerja
+            </h3>
+            <p id="result-feedback-text" class="text-sm text-slate-600 mt-1">
+              Simak umpan balik dan pembahasan pada setiap nomor tokoh di bawah ini.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="openCertificateMenu()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-orange-600 text-white hover:from-amber-600 hover:to-orange-700 transition shadow-sm shadow-amber-200"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+            Lihat & Unduh Sertifikat
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Cetak / Simpan PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROGRESS BAR, FILTER & DAFTAR KERJA INTERAKTIF (10 TOKOH) -->
+    <section id="tugas-section" class="mb-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 mb-5 no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Progress Bar -->
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                Progres Pengerjaan: <span id="progress-text" class="text-indigo-600 font-extrabold">0 / 10</span>
+              </span>
+              <span id="progress-percent" class="text-slate-500">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start md:self-auto">
+            <button
+              type="button"
+              onclick="setFilter('all')"
+              id="filter-all"
+              class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition"
+            >
+              Semua (10)
+            </button>
+            <button
+              type="button"
+              onclick="setFilter('unanswered')"
+              id="filter-unanswered"
+              class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+            >
+              Belum Diisi (<span id="count-unanswered">10</span>)
+            </button>
+            <button
+              type="button"
+              onclick="setFilter('answered')"
+              id="filter-answered"
+              class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+            >
+              Sudah Diisi (<span id="count-answered">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Container untuk 10 Tokoh Kompleks Cempaka -->
+      <div id="characters-list" class="space-y-4">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. ACTION BUTTONS BAR -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 no-print">
+      <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3">
+        <!-- Primary Action: Periksa Jawaban -->
+        <button
+          type="button"
+          onclick="evaluateAnswers()"
+          class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base font-extrabold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 shadow-md shadow-indigo-200 transition transform active:scale-[0.99]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Periksa Jawaban & Hitung Nilai
+        </button>
+
+        <!-- Secondary Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openCertificateMenu()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 bg-amber-400 hover:bg-amber-300 border border-amber-400 shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+            Sertifikat
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Cetak / Simpan PDF
+          </button>
+
+          <button
+            type="button"
+            onclick="confirmReset()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Ulangi / Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-slate-400 pb-6">
+      LKPD Digital Interaktif • Mata Pelajaran Ekonomi Kelas XI — Materi Ketenagakerjaan (Kompleks Cempaka)
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Daftar Nama Peserta Didik Berdasarkan Kelas
+    const studentsByClass = {
+      "XI-1": [
+        "Abdul Ajid Selumena",
+        "Ahmad Rawi Silawane",
+        "Alfian Leuly",
+        "Andara Wala",
+        "Ardi Lesnussa",
+        "Chalvin Ilela",
+        "Eka Riski Tehuayo",
+        "Fadia Nanuayo",
+        "Fauzi Hayoto",
+        "Filson Silooy",
+        "Gresia Silawane",
+        "Hafija Hayoto",
+        "Husen Mahu",
+        "Juhan Muskita",
+        "Klaudia Keya",
+        "La Ode Riski",
+        "Mastura Suailo",
+        "Miska Leuly",
+        "Muh. Daud Silawane",
+        "Najri Kohunussa",
+        "Nia Rahma Kohunussa",
+        "Nurul Askia Lesipella",
+        "Ramandani Kelihu",
+        "Rehan Sanahuyo",
+        "Ridan Sanahuyo",
+        "Riski Azan Leuly",
+        "Sakina Mony",
+        "Salmin Alkatiri",
+        "Sayodin Tehuayo",
+        "Sifa Kelihu",
+        "Srinastiti Keiya",
+        "Suharti Sanahuyo",
+        "Fadil Welemuly",
+        "Marwia Silawane",
+        "Andika Kaisan"
+      ],
+      "XI-2": [
+        "Adelia Samalehu",
+        "Afrian Riski Keiya",
+        "Ahmad Saleh Latael",
+        "Alif Julfikar La Eko",
+        "Andini Walalayo",
+        "Anugrah Aditya Suailo",
+        "Fadil Matdoan",
+        "Fadli Karo Ilihelu",
+        "Fajrin Keiya",
+        "Faradila Kelihu",
+        "Fatia Sepa",
+        "Frans Rehena",
+        "Hamit Kelirey",
+        "Husna Ode",
+        "Jainul Suailo",
+        "Kristison Ilelapotoa",
+        "Masnia Yamsehu",
+        "Miswar Yahelissa",
+        "Muhammad Asril Wailissa",
+        "Nadia Leuly",
+        "Nuri Fahri Lesipela",
+        "Nurlaila Z. Leuly",
+        "Nurlanti Tehuayo",
+        "Nurul Chumairah Leuly",
+        "Resa Wasahua",
+        "Rey Serumena",
+        "Riffa Silawane",
+        "Rijal Boeng",
+        "Rina R. Kohunussa",
+        "Saleh Rudin Lesnussa",
+        "Sarmi Tehuayo",
+        "Suci R. Keiya",
+        "Welmina Lakotany",
+        "Yulianti Leuly",
+        "Yustina Selumena"
+      ]
+    };
+
+    // Data 10 Tokoh Studi Kasus "Kisah Kehidupan di Perumahan Kompleks Cempaka"
+    const charactersData = [
+      {
+        id: 1,
+        name: "Pak Surya",
+        job: "Spesialis Desainer (Arsitek)",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terdidik",
+        explanation: "Profesi arsitek membutuhkan pendidikan tinggi formal di bidang arsitektur/desain."
+      },
+      {
+        id: 2,
+        name: "Ibu Tuti",
+        job: "Ibu Rumah Tangga (S1 Teknik Industri)",
+        correctStatus: "Bukan Angkatan Kerja",
+        correctType: null,
+        explanation: "Meskipun lulusan S1, saat ini berperan sebagai ibu rumah tangga yang tidak bekerja dan tidak sedang mencari pekerjaan."
+      },
+      {
+        id: 3,
+        name: "Pak Dodi",
+        job: "Sopir Pribadi",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terlatih",
+        explanation: "Membutuhkan keterampilan mengemudi yang diperoleh melalui latihan/kursus/pengalaman praktik."
+      },
+      {
+        id: 4,
+        name: "Mbok Atin",
+        job: "Asisten Rumah Tangga (ART)",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Tidak Terdidik & Terlatih",
+        explanation: "Pekerjaan domestik yang tidak mensyaratkan pendidikan formal maupun pelatihan khusus bersertifikat."
+      },
+      {
+        id: 5,
+        name: "Pak Ruli",
+        job: "Pensiunan ASN Kemenkumham",
+        correctStatus: "Bukan Angkatan Kerja",
+        correctType: null,
+        explanation: "Pensiunan sudah tidak aktif bekerja maupun mencari kerja."
+      },
+      {
+        id: 6,
+        name: "Bu Kory",
+        job: "Staf Pegawai Senior ASN Kemenkumham",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terdidik",
+        explanation: "Pegawai/staf ASN membutuhkan jenjang pendidikan formal tertentu untuk menjalankan tugas administrasi/pemerintahan."
+      },
+      {
+        id: 7,
+        name: "Sony",
+        job: "Manajer IT",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terdidik",
+        explanation: "Posisi manajerial dan bidang teknologi informasi memerlukan latar belakang pendidikan tinggi/akademik."
+      },
+      {
+        id: 8,
+        name: "Pak Mansur",
+        job: "Tukang Ojek",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terlatih",
+        explanation: "Memerlukan keterampilan mengendarai sepeda motor secara aman di jalan raya."
+      },
+      {
+        id: 9,
+        name: "Rara",
+        job: "Mahasiswi Kedokteran & Penjual Kue",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terlatih",
+        explanation: "Meski berstatus mahasiswi, Rara aktif melakukan kegiatan ekonomi dengan berjualan kue sehingga masuk Angkatan Kerja, dan keterampilan membuat/menjual kue tergolong Terlatih."
+      },
+      {
+        id: 10,
+        name: "Ibu Lisa",
+        job: "Pembuat Kue Tradisional (Wirausaha)",
+        correctStatus: "Angkatan Kerja",
+        correctType: "Terlatih",
+        explanation: "Keterampilan membuat kue tradisional diperoleh melalui latihan dan pengalaman praktik."
+      }
+    ];
+
+    // State Aplikasi
+    let userAnswers = {};
+    let currentFilter = 'all';
+    let isEvaluated = false;
+    let isTeacherMode = false;
+    let isGuideOpen = true;
+    let evaluationSummary = {
+      score: 0,
+      correctCount: 0,
+      predicate: 'Belum Dinilai'
+    };
+
+    // Inisialisasi State Jawaban Kosong
+    function initUserAnswers() {
+      userAnswers = {};
+      charactersData.forEach(item => {
+        userAnswers[item.id] = {
+          status: null, // 'Angkatan Kerja' | 'Bukan Angkatan Kerja'
+          type: null,   // 'Terdidik' | 'Terlatih' | 'Tidak Terdidik & Terlatih'
+          reason: ''
+        };
+      });
+    }
+
+    // Set Tanggal Otomatis Hari Ini
+    function setTodayDate() {
+      const dateInput = document.getElementById('student-date');
+      const dateHint = document.getElementById('student-date-hint');
+      if (!dateInput) return;
+
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+      if (dateHint) {
+        const formattedDate = today.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        dateHint.textContent = `Otomatis: ${formattedDate}`;
+      }
+    }
+
+    // Pilih Kelas Cepat
+    function setClass(className) {
+      const selectEl = document.getElementById('student-class');
+      selectEl.value = className;
+      handleClassChange(className);
+      document.getElementById('student-name').focus();
+    }
+
+    // Tangani Perubahan Kelas & Perbarui Daftar Nama Peserta Didik
+    function handleClassChange(selectedClass) {
+      syncClassPills(selectedClass);
+      populateStudentNames(selectedClass);
+    }
+
+    // Isi Dropdown Nama Peserta Didik Berdasarkan Kelas Terpilih
+    function populateStudentNames(selectedClass) {
+      const nameSelect = document.getElementById('student-name');
+      const hintEl = document.getElementById('student-name-hint');
+      const students = studentsByClass[selectedClass];
+
+      nameSelect.innerHTML = '';
+
+      if (!students) {
+        nameSelect.disabled = true;
+        nameSelect.className = 'w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-500 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition';
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- Pilih Kelas Terlebih Dahulu --';
+        nameSelect.appendChild(defaultOpt);
+        if (hintEl) hintEl.textContent = 'Pilih kelas (XI-1 atau XI-2) untuk menampilkan daftar nama siswa.';
+        return;
+      }
+
+      nameSelect.disabled = false;
+      nameSelect.className = 'w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition';
+
+      const placeholderOpt = document.createElement('option');
+      placeholderOpt.value = '';
+      placeholderOpt.textContent = `-- Pilih Nama Peserta Didik (${selectedClass}) --`;
+      nameSelect.appendChild(placeholderOpt);
+
+      students.forEach((studentName, index) => {
+        const opt = document.createElement('option');
+        opt.value = studentName;
+        opt.textContent = `${index + 1}. ${studentName}`;
+        nameSelect.appendChild(opt);
+      });
+
+      if (hintEl) {
+        hintEl.textContent = `Menampilkan ${students.length} peserta didik kelas ${selectedClass}.`;
+      }
+    }
+
+    // Sinkronisasi tampilan tombol cepat kelas
+    function syncClassPills(selectedClass) {
+      document.querySelectorAll('.class-pill').forEach(btn => {
+        if (btn.dataset.class === selectedClass) {
+          btn.className = 'class-pill px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'class-pill px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition';
+        }
+      });
+    }
+
+    // Toggle Panel Panduan
+    function toggleGuidePanel() {
+      const body = document.getElementById('guide-panel-body');
+      const text = document.getElementById('toggle-guide-text');
+      const icon = document.getElementById('toggle-guide-icon');
+      isGuideOpen = !isGuideOpen;
+
+      if (isGuideOpen) {
+        body.classList.remove('hidden');
+        text.textContent = 'Sembunyikan';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        body.classList.add('hidden');
+        text.textContent = 'Tampilkan';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Switch Tab Panduan
+    function switchGuideTab(tabName) {
+      // Reset semua tombol tab
+      document.querySelectorAll('.guide-tab-btn').forEach(btn => {
+        btn.className = 'guide-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition';
+      });
+      // Aktifkan tombol tab yang diklik
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'guide-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+
+      // Sembunyikan semua konten tab
+      document.querySelectorAll('.guide-tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      // Tampilkan konten tab aktif
+      document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+    }
+
+    // Cek apakah satu baris dianggap "Sudah Diisi Lengkap"
+    function isRowCompleted(id) {
+      const ans = userAnswers[id];
+      if (!ans || !ans.status) return false;
+      if (ans.status === 'Bukan Angkatan Kerja') return true;
+      if (ans.status === 'Angkatan Kerja' && ans.type) return true;
+      return false;
+    }
+
+    // Cek apakah jawaban siswa pada baris tertentu BENAR
+    function isRowCorrect(item) {
+      const ans = userAnswers[item.id];
+      if (!ans || ans.status !== item.correctStatus) return false;
+      if (item.correctStatus === 'Bukan Angkatan Kerja') {
+        return true;
+      }
+      return ans.type === item.correctType;
+    }
+
+    // Pilih Status Ketenagakerjaan (Tahap 1)
+    function selectStatus(id, status) {
+      userAnswers[id].status = status;
+      // Jika Bukan Angkatan Kerja, reset jenis tenaga kerja
+      if (status === 'Bukan Angkatan Kerja') {
+        userAnswers[id].type = null;
+      }
+      if (isEvaluated || isTeacherMode) {
+        isEvaluated = false;
+        isTeacherMode = false;
+        document.getElementById('result-summary-card').classList.add('hidden');
+      }
+      updateProgress();
+      renderCharacters();
+    }
+
+    // Pilih Jenis Tenaga Kerja (Tahap 2)
+    function selectType(id, type) {
+      if (userAnswers[id].status !== 'Angkatan Kerja') return;
+      userAnswers[id].type = type;
+      if (isEvaluated || isTeacherMode) {
+        isEvaluated = false;
+        isTeacherMode = false;
+        document.getElementById('result-summary-card').classList.add('hidden');
+      }
+      updateProgress();
+      renderCharacters();
+    }
+
+    // Update Alasan / Analisis
+    function updateReason(id, val) {
+      userAnswers[id].reason = val;
+    }
+
+    // Filter Tampilan
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+      const activeBtn = document.getElementById(`filter-${filterType}`);
+      activeBtn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition';
+      renderCharacters();
+    }
+
+    // Update Progress Bar & Counter
+    function updateProgress() {
+      let completedCount = 0;
+      charactersData.forEach(item => {
+        if (isRowCompleted(item.id)) completedCount++;
+      });
+
+      const total = charactersData.length;
+      const percent = Math.round((completedCount / total) * 100);
+
+      const progressTextEl = document.getElementById('progress-text');
+      const progressPercentEl = document.getElementById('progress-percent');
+      const progressBarFillEl = document.getElementById('progress-bar-fill');
+      const countAnsweredEl = document.getElementById('count-answered');
+      const countUnansweredEl = document.getElementById('count-unanswered');
+
+      if (progressTextEl) progressTextEl.textContent = `${completedCount} / ${total}`;
+      if (progressPercentEl) progressPercentEl.textContent = `${percent}%`;
+      if (progressBarFillEl) progressBarFillEl.style.width = `${percent}%`;
+      if (countAnsweredEl) countAnsweredEl.textContent = completedCount;
+      if (countUnansweredEl) countUnansweredEl.textContent = total - completedCount;
+    }
+
+    // Render Kartu / Daftar 10 Tokoh
+    function renderCharacters() {
+      const container = document.getElementById('characters-list');
+      container.innerHTML = '';
+
+      const filteredData = charactersData.filter(item => {
+        const completed = isRowCompleted(item.id);
+        if (currentFilter === 'answered') return completed;
+        if (currentFilter === 'unanswered') return !completed;
+        return true;
+      });
+
+      if (filteredData.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-500">Tidak ada data tokoh pada filter ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredData.forEach(item => {
+        const ans = userAnswers[item.id];
+        const completed = isRowCompleted(item.id);
+        const isAngkatan = ans.status === 'Angkatan Kerja';
+        const isBukanAngkatan = ans.status === 'Bukan Angkatan Kerja';
+
+        // Evaluasi styling jika sudah diperiksa atau mode guru
+        let cardBorderClass = 'border-slate-200/90';
+        let statusBadgeHTML = '';
+
+        if (isEvaluated || isTeacherMode) {
+          const correct = isRowCorrect(item);
+          if (isTeacherMode) {
+            cardBorderClass = 'border-amber-300 ring-1 ring-amber-200';
+            statusBadgeHTML = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                Kunci Jawaban
+              </span>
+            `;
+          } else if (correct) {
+            cardBorderClass = 'border-emerald-300 ring-1 ring-emerald-200';
+            statusBadgeHTML = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Tepat (+10)
+              </span>
+            `;
+          } else {
+            cardBorderClass = 'border-rose-300 ring-1 ring-rose-200';
+            statusBadgeHTML = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                Kurang Tepat
+              </span>
+            `;
+          }
+        } else if (completed) {
+          cardBorderClass = 'border-indigo-200';
+          statusBadgeHTML = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 no-print">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Terisi
+            </span>
+          `;
+        }
+
+        // Tahap 2 Options
+        const workTypes = ['Terdidik', 'Terlatih', 'Tidak Terdidik & Terlatih'];
+        let tahap2HTML = '';
+
+        if (isBukanAngkatan) {
+          tahap2HTML = `
+            <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-500 text-xs font-semibold">
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+              </svg>
+              Tidak Berlaku (Bukan Angkatan Kerja)
+            </div>
+          `;
+        } else {
+          const disabledAttr = !isAngkatan ? 'disabled' : '';
+          const containerOpacity = !isAngkatan ? 'opacity-50 pointer-events-none' : '';
+          tahap2HTML = `
+            <div class="flex flex-wrap gap-2 ${containerOpacity}">
+              ${workTypes.map(type => {
+                const isSelected = ans.type === type;
+                const activeClass = isSelected
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50';
+                return `
+                  <button
+                    type="button"
+                    ${disabledAttr}
+                    onclick="selectType(${item.id}, '${type}')"
+                    class="px-3 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${activeClass}"
+                  >
+                    <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : 'bg-slate-300'}"></span>
+                    ${type}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${!isAngkatan ? '<p class="text-[11px] text-slate-400 mt-1.5 no-print">Pilih "Angkatan Kerja" pada Tahap 1 terlebih dahulu untuk mengaktifkan pilihan ini.</p>' : ''}
+          `;
+        }
+
+        // Pembahasan Box (tampil saat evaluasi atau mode guru)
+        let explanationHTML = '';
+        if (isEvaluated || isTeacherMode) {
+          const keyLabel = item.correctType
+            ? `${item.correctStatus} — ${item.correctType}`
+            : `${item.correctStatus}`;
+          explanationHTML = `
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="font-extrabold text-indigo-700">Kunci Jawaban:</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">${keyLabel}</span>
+                </div>
+                <p class="text-slate-600 leading-relaxed">
+                  <strong class="text-slate-800">Pembahasan:</strong> ${item.explanation}
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        const cardHTML = `
+          <article class="bg-white rounded-2xl shadow-sm border ${cardBorderClass} p-5 transition-all print-card">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <!-- Info Nomor, Nama & Pekerjaan -->
+              <div class="flex items-start gap-3.5 lg:w-1/3">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  ${item.id}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-extrabold text-slate-900">${item.name}</h3>
+                    ${statusBadgeHTML}
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600 mt-0.5 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    ${item.job}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tahap 1 & Tahap 2 Controls -->
+              <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Tahap 1: Status Ketenagakerjaan -->
+                <div>
+                  <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                    Tahap 1: Status Ketenagakerjaan
+                  </span>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onclick="selectStatus(${item.id}, 'Angkatan Kerja')"
+                      class="px-3.5 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${
+                        isAngkatan
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50'
+                      }"
+                    >
+                      <span class="w-2 h-2 rounded-full ${isAngkatan ? 'bg-white' : 'bg-emerald-400'}"></span>
+                      Angkatan Kerja
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="selectStatus(${item.id}, 'Bukan Angkatan Kerja')"
+                      class="px-3.5 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${
+                        isBukanAngkatan
+                          ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-rose-300 hover:bg-rose-50/50'
+                      }"
+                    >
+                      <span class="w-2 h-2 rounded-full ${isBukanAngkatan ? 'bg-white' : 'bg-rose-400'}"></span>
+                      Bukan Angkatan Kerja
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tahap 2: Jenis Tenaga Kerja -->
+                <div>
+                  <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                    Tahap 2: Jenis Tenaga Kerja
+                  </span>
+                  ${tahap2HTML}
+                </div>
+              </div>
+            </div>
+
+            <!-- Opsional: Alasan / Analisis Siswa -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="reason-${item.id}" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                Alasan / Analisis (Opsional):
+              </label>
+              <input
+                type="text"
+                id="reason-${item.id}"
+                value="${escapeHtml(ans.reason)}"
+                oninput="updateReason(${item.id}, this.value)"
+                placeholder="Tuliskan alasan singkat klasifikasi tokoh ini..."
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-400 transition"
+              />
+            </div>
+
+            <!-- Kotak Kunci & Pembahasan (Jika Aktif) -->
+            ${explanationHTML}
+          </article>
+        `;
+
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Escape HTML untuk mencegah XSS pada input teks
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        warning: 'bg-amber-50 text-amber-900 border-amber-300',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 font-bold text-base leading-none">&times;</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }
+      }, 4500);
+    }
+
+    // Evaluasi Jawaban & Hitung Nilai
+    function evaluateAnswers() {
+      const nameVal = document.getElementById('student-name').value.trim();
+      const classVal = document.getElementById('student-class').value.trim();
+
+      if (!nameVal || !classVal) {
+        showToast('Perhatian: Nama Lengkap atau Kelas masih kosong. Lengkapi identitas agar tercetak rapi saat disimpan/diprint.', 'warning');
+      }
+
+      // Hitung jawaban terisi
+      let filledCount = 0;
+      let correctCount = 0;
+
+      charactersData.forEach(item => {
+        if (isRowCompleted(item.id)) filledCount++;
+        if (isRowCorrect(item)) correctCount++;
+      });
+
+      if (filledCount === 0) {
+        showToast('Kamu belum memilih jawaban pada satu pun tokoh. Silakan isi minimal satu tokoh terlebih dahulu!', 'error');
+        return;
+      }
+
+      isEvaluated = true;
+      isTeacherMode = false;
+
+      const score = correctCount * 10;
+      const resultCard = document.getElementById('result-summary-card');
+      const scoreNumEl = document.getElementById('score-number');
+      const scoreBadgeEl = document.getElementById('score-badge-circle');
+      const predicateEl = document.getElementById('score-predicate');
+      const detailCountEl = document.getElementById('score-detail-count');
+      const resultTitleEl = document.getElementById('result-title');
+      const resultFeedbackEl = document.getElementById('result-feedback-text');
+
+      scoreNumEl.textContent = score;
+      detailCountEl.textContent = `(${correctCount} dari 10 soal tepat)`;
+
+      const studentDisplay = nameVal ? `${nameVal} (${classVal || '-'})` : 'Peserta Didik';
+      resultTitleEl.textContent = `Hasil Evaluasi: ${studentDisplay}`;
+
+      if (score >= 90) {
+        scoreBadgeEl.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0 shadow-lg shadow-emerald-200';
+        predicateEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800';
+        predicateEl.textContent = 'Sangat Baik (Istimewa)';
+        resultFeedbackEl.textContent = 'Luar biasa! Pemahamanmu mengenai konsep Angkatan Kerja dan Jenis Tenaga Kerja sangat matang.';
+      } else if (score >= 75) {
+        scoreBadgeEl.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center shrink-0 shadow-lg shadow-indigo-200';
+        predicateEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800';
+        predicateEl.textContent = 'Baik (Tuntas)';
+        resultFeedbackEl.textContent = 'Kerja bagus! Kamu sudah memahami sebagian besar klasifikasi tenaga kerja. Periksa kembali nomor yang masih keliru.';
+      } else if (score >= 60) {
+        scoreBadgeEl.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-amber-500 text-white flex flex-col items-center justify-center shrink-0 shadow-lg shadow-amber-200';
+        predicateEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800';
+        predicateEl.textContent = 'Cukup';
+        resultFeedbackEl.textContent = 'Cukup baik, namun masih ada beberapa kekeliruan. Baca pembahasan di setiap nomor untuk memperdalam pemahamanmu.';
+      } else {
+        scoreBadgeEl.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-rose-600 text-white flex flex-col items-center justify-center shrink-0 shadow-lg shadow-rose-200';
+        predicateEl.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800';
+        predicateEl.textContent = 'Perlu Bimbingan';
+        resultFeedbackEl.textContent = 'Jangan menyerah! Pelajari kembali Ringkasan Konsep dan pembahasan di bawah ini, lalu coba kerjakan ulang.';
+      }
+
+      // Reset filter ke 'all' agar semua pembahasan terlihat
+      setFilter('all');
+      evaluationSummary = {
+        score: score,
+        correctCount: correctCount,
+        predicate: predicateEl.textContent
+      };
+      const certBadge = document.getElementById('cert-menu-badge');
+      if (certBadge) {
+        certBadge.textContent = 'Siap!';
+        certBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white';
+      }
+      resultCard.classList.remove('hidden');
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Penilaian selesai! Skor akhir kamu: ${score} / 100. Sertifikat sudah siap diunduh!`, 'success');
+    }
+
+    // ==========================================
+    // FITUR MENU SERTIFIKAT (CANVAS & UNDUH)
+    // ==========================================
+
+    // Buka Menu Sertifikat
+    function openCertificateMenu() {
+      const classVal = document.getElementById('student-class').value.trim();
+      const nameVal = document.getElementById('student-name').value.trim();
+
+      if (!classVal || !nameVal) {
+        showToast('Silakan pilih Kelas dan Nama Peserta Didik terlebih dahulu pada bagian Identitas!', 'warning');
+        const idSection = document.getElementById('identitas-section');
+        if (idSection) idSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Hitung jawaban terisi
+      let filledCount = 0;
+      charactersData.forEach(item => {
+        if (isRowCompleted(item.id)) filledCount++;
+      });
+
+      if (filledCount === 0) {
+        showToast('Kerjakan LKPD terlebih dahulu sebelum membuka dan mengunduh sertifikat!', 'warning');
+        const taskSection = document.getElementById('tugas-section');
+        if (taskSection) taskSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      // Jika belum klik Periksa Jawaban, lakukan evaluasi otomatis terlebih dahulu
+      if (!isEvaluated) {
+        evaluateAnswers();
+      }
+
+      renderCertificateCanvas();
+      const modal = document.getElementById('certificate-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Tutup Modal Sertifikat
+    function closeCertificateModal() {
+      const modal = document.getElementById('certificate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Helper Rounded Rectangle untuk Canvas
+    function drawRoundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // Helper Bintang untuk Ornamen & Stempel
+    function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+      let rot = (Math.PI / 2) * 3;
+      let x = cx;
+      let y = cy;
+      const step = Math.PI / spikes;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerRadius);
+      for (let i = 0; i < spikes; i++) {
+        x = cx + Math.cos(rot) * outerRadius;
+        y = cy + Math.sin(rot) * outerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+
+        x = cx + Math.cos(rot) * innerRadius;
+        y = cy + Math.sin(rot) * innerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+      }
+      ctx.lineTo(cx, cy - outerRadius);
+      ctx.closePath();
+    }
+
+    // Format Tanggal Indonesia dari input date
+    function getFormattedIndonesianDate() {
+      const dateVal = document.getElementById('student-date').value;
+      if (!dateVal) {
+        return new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+      const parts = dateVal.split('-');
+      const localDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return localDate.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    // Buat Kode Verifikasi Unik
+    function generateVerificationCode(name, className, score, dateStr) {
+      const raw = `${name}|${className}|${score}|${dateStr}`;
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      const codeHex = Math.abs(hash).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+      return `EKO-XI-${codeHex}`;
+    }
+
+    // Gambar Sertifikat Resolusi Tinggi pada Canvas (1600 x 1131)
+    function renderCertificateCanvas() {
+      const canvas = document.getElementById('certificate-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const W = 1600;
+      const H = 1131;
+      canvas.width = W;
+      canvas.height = H;
+
+      const studentName = document.getElementById('student-name').value.trim() || 'Peserta Didik';
+      const studentClass = document.getElementById('student-class').value.trim() || 'XI';
+      const dateFormatted = getFormattedIndonesianDate();
+      const { score, predicate } = evaluationSummary;
+      const certTitleSub = score >= 75
+        ? 'PENGHARGAAN & KETUNTASAN LKPD DIGITAL'
+        : 'PARTISIPASI PENYELESAIAN LKPD DIGITAL';
+      const verifyCode = generateVerificationCode(studentName, studentClass, score, dateFormatted);
+
+      // 1. Latar Belakang Utama (Ivory / Cream Gradient)
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#fffdf9');
+      bgGrad.addColorStop(0.5, '#ffffff');
+      bgGrad.addColorStop(1, '#f8fafc');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Pola Dekoratif Sudut Halus
+      ctx.save();
+      ctx.fillStyle = 'rgba(79, 70, 229, 0.04)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 340, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(W, H, 380, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Bingkai Ganda Klasik (Navy Indigo & Emas)
+      ctx.strokeStyle = '#1e1b4b';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+
+      // Ornamen Sudut Emas
+      const corners = [
+        [52, 52],
+        [W - 52, 52],
+        [52, H - 52],
+        [W - 52, H - 52]
+      ];
+      corners.forEach(([cx, cy]) => {
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Header Instansi / Mata Pelajaran
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#4338ca';
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('KURIKULUM MERDEKA  •  MATA PELAJARAN EKONOMI  •  KELAS XI', W / 2, 128);
+
+      // Garis Aksen Header
+      const lineGrad = ctx.createLinearGradient(W / 2 - 220, 0, W / 2 + 220, 0);
+      lineGrad.addColorStop(0, 'rgba(217, 119, 6, 0)');
+      lineGrad.addColorStop(0.5, '#d97706');
+      lineGrad.addColorStop(1, 'rgba(217, 119, 6, 0)');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 220, 146);
+      ctx.lineTo(W / 2 + 220, 146);
+      ctx.stroke();
+
+      // 4. Judul Utama Sertifikat
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 68px Georgia, serif';
+      ctx.fillText('SERTIFIKAT', W / 2, 224);
+
+      // Badge Subjudul Penghargaan
+      drawRoundRect(ctx, W / 2 - 290, 246, 580, 40, 20);
+      ctx.fillStyle = '#eef2ff';
+      ctx.fill();
+      ctx.strokeStyle = '#c7d2fe';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#3730a3';
+      ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(certTitleSub, W / 2, 272);
+
+      // 5. Kalimat Pembuka & Nama Peserta Didik
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Diberikan dengan bangga kepada:', W / 2, 342);
+
+      // Nama Siswa
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = '800 48px Georgia, serif';
+      ctx.fillText(studentName, W / 2, 412);
+
+      // Garis Bawah Nama
+      const nameMetrics = ctx.measureText(studentName);
+      const underlineW = Math.min(Math.max(nameMetrics.width + 80, 360), 960);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - underlineW / 2, 430);
+      ctx.lineTo(W / 2 + underlineW / 2, 430);
+      ctx.stroke();
+
+      // Kelas Peserta Didik
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Kelas ${studentClass}`, W / 2, 474);
+
+      // 6. Deskripsi Capaian Pembelajaran
+      ctx.fillStyle = '#334155';
+      ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(
+        'Telah menyelesaikan Lembar Kerja Peserta Didik (LKPD) Interaktif Ekonomi Kelas XI',
+        W / 2,
+        536
+      );
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(
+        'Materi: Ketenagakerjaan — Analisis Klasifikasi Jenis Tenaga Kerja',
+        W / 2,
+        574
+      );
+      ctx.fillStyle = '#475569';
+      ctx.font = 'italic 20px Georgia, serif';
+      ctx.fillText('Studi Kasus: "Kisah Kehidupan di Perumahan Kompleks Cempaka"', W / 2, 616);
+
+      // 7. Kotak Ringkasan Nilai & Predikat (2 Kolom Seimbang)
+      const boxW = 700;
+      const boxH = 114;
+      const boxX = W / 2 - boxW / 2;
+      const boxY = 656;
+
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 18);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Garis Pemisah Vertikal dalam Kotak Nilai
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(boxX + boxW * 0.44, boxY + 20);
+      ctx.lineTo(boxX + boxW * 0.44, boxY + boxH - 20);
+      ctx.stroke();
+
+      // Kolom 1: Skor Akhir
+      const col1X = boxX + boxW * 0.22;
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('SKOR AKHIR', col1X, boxY + 38);
+      ctx.fillStyle = score >= 75 ? '#059669' : '#d97706';
+      ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${score} / 100`, col1X, boxY + 84);
+
+      // Kolom 2: Predikat Capaian
+      const col2X = boxX + boxW * 0.72;
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PREDIKAT CAPAIAN', col2X, boxY + 38);
+      ctx.fillStyle = '#3730a3';
+      ctx.font = '800 23px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(predicate, col2X, boxY + 79);
+
+      // 8. Footer: Tanggal, Stempel Digital & Tanda Tangan Guru
+      const footerY = 855;
+
+      // Kiri: Tanggal & Kode Verifikasi
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Diterbitkan pada:', 150, footerY);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(dateFormatted, 150, footerY + 30);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`ID Verifikasi: ${verifyCode}`, 150, footerY + 68);
+
+      // Tengah: Stempel Lencana Emas
+      const sealX = W / 2;
+      const sealY = footerY + 46;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sealX, sealY, 58, 0, Math.PI * 2);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#d97706';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(sealX, sealY, 48, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#b45309';
+      ctx.stroke();
+
+      ctx.fillStyle = '#d97706';
+      drawStar(ctx, sealX, sealY - 16, 5, 13, 6);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#92400e';
+      ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('TERVERIFIKASI', sealX, sealY + 12);
+      ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('EKONOMI XI', sealX, sealY + 27);
+      ctx.restore();
+
+      // Kanan: Tanda Tangan Guru Mata Pelajaran Ekonomi
+      const signCenterX = W - 320;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Guru Mata Pelajaran Ekonomi,', signCenterX, footerY);
+
+      // Garis Tanda Tangan
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(signCenterX - 165, footerY + 86);
+      ctx.lineTo(signCenterX + 165, footerY + 86);
+      ctx.stroke();
+
+      // Nama Guru (Tanpa NIP)
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Dewi Irianty Rolobessy, S.E', signCenterX, footerY + 114);
+    }
+
+    // Unduh Sertifikat dalam Format PNG HD
+    function downloadCertificatePNG() {
+      const canvas = document.getElementById('certificate-canvas');
+      if (!canvas) return;
+
+      const studentName = (document.getElementById('student-name').value.trim() || 'Peserta_Didik')
+        .replace(/[^a-zA-Z0-9\s]/g, '')
+        .replace(/\s+/g, '_');
+      const studentClass = (document.getElementById('student-class').value.trim() || 'XI')
+        .replace(/[^a-zA-Z0-9-]/g, '');
+
+      const link = document.createElement('a');
+      link.download = `Sertifikat_LKPD_Ekonomi_${studentClass}_${studentName}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast('Sertifikat berhasil diunduh dalam format PNG!', 'success');
+    }
+
+    // Cetak / Simpan PDF Khusus Sertifikat
+    function printCertificate() {
+      const canvas = document.getElementById('certificate-canvas');
+      const printImg = document.getElementById('print-certificate-img');
+      if (!canvas || !printImg) return;
+
+      printImg.src = canvas.toDataURL('image/png', 1.0);
+      document.body.classList.add('printing-certificate');
+
+      const cleanupPrint = () => {
+        document.body.classList.remove('printing-certificate');
+        window.removeEventListener('afterprint', cleanupPrint);
+      };
+
+      window.addEventListener('afterprint', cleanupPrint);
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    // ==========================================
+    // MODAL KONFIRMASI (MODE GURU & RESET)
+    // ==========================================
+    let pendingModalAction = null;
+
+    function openConfirmModal({ title, message, confirmText, confirmColor, iconBg, iconSvg, onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('modal-title');
+      const msgEl = document.getElementById('modal-message');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+      const iconBox = document.getElementById('modal-icon-box');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      confirmBtn.textContent = confirmText || 'Ya, Lanjutkan';
+      confirmBtn.className = `px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition ${confirmColor || 'bg-indigo-600 hover:bg-indigo-700'}`;
+      iconBox.className = `w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${iconBg || 'bg-amber-100 text-amber-600'}`;
+      iconBox.innerHTML = iconSvg || '';
+
+      pendingModalAction = onConfirm;
+
+      confirmBtn.onclick = () => {
+        closeConfirmModal();
+        if (typeof pendingModalAction === 'function') {
+          pendingModalAction();
+        }
+      };
+
+      cancelBtn.onclick = closeConfirmModal;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Konfirmasi Mode Guru
+    function confirmTeacherMode() {
+      openConfirmModal({
+        title: 'Aktifkan Mode Guru?',
+        message: 'Mode Guru akan menampilkan seluruh kunci jawaban beserta pembahasan lengkap untuk ke-10 tokoh Kompleks Cempaka. Lanjutkan?',
+        confirmText: 'Tampilkan Kunci',
+        confirmColor: 'bg-amber-600 hover:bg-amber-700',
+        iconBg: 'bg-amber-100 text-amber-700',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>',
+        onConfirm: () => {
+          charactersData.forEach(item => {
+            userAnswers[item.id].status = item.correctStatus;
+            userAnswers[item.id].type = item.correctType;
+          });
+          isTeacherMode = true;
+          isEvaluated = false;
+          document.getElementById('result-summary-card').classList.add('hidden');
+          setFilter('all');
+          updateProgress();
+          renderCharacters();
+          showToast('Mode Guru aktif: Seluruh kunci jawaban & pembahasan ditampilkan.', 'info');
+        }
+      });
+    }
+
+    // Konfirmasi Reset Jawaban
+    function confirmReset() {
+      openConfirmModal({
+        title: 'Ulangi & Hapus Semua Jawaban?',
+        message: 'Semua pilihan jawaban dan catatan alasan yang sudah kamu isi pada ke-10 tokoh akan dihapus dan dikembalikan ke awal.',
+        confirmText: 'Ya, Reset Semua',
+        confirmColor: 'bg-rose-600 hover:bg-rose-700',
+        iconBg: 'bg-rose-100 text-rose-600',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>',
+        onConfirm: () => {
+          initUserAnswers();
+          isEvaluated = false;
+          isTeacherMode = false;
+          evaluationSummary = {
+            score: 0,
+            correctCount: 0,
+            predicate: 'Belum Dinilai'
+          };
+          const certBadge = document.getElementById('cert-menu-badge');
+          if (certBadge) {
+            certBadge.textContent = 'Unduh';
+            certBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-900/15 text-slate-900';
+          }
+          document.getElementById('result-summary-card').classList.add('hidden');
+          setFilter('all');
+          updateProgress();
+          renderCharacters();
+          showToast('Lembar kerja telah direset. Silakan kerjakan kembali!', 'info');
+        }
+      });
+    }
+
+    // Inisialisasi Aplikasi Saat Halaman Siap
+    window.addEventListener('DOMContentLoaded', () => {
+      initUserAnswers();
+      setTodayDate();
+      updateProgress();
+      renderCharacters();
+    });
+  </script>
+</body>
+</html>
